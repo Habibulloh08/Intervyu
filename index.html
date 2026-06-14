@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>Frontend Intervyu — Tayyorgarlik</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=4" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="top-inner">
+        <div class="brand">
+          <div class="logo">&lt;/&gt;</div>
+          <div>
+            <h1>Frontend Intervyu Tayyorgarlik</h1>
+            <div class="sub" id="totalSub">
+              // strong junior &middot; middle &middot; senior
+            </div>
+          </div>
+        </div>
+        <div class="view-toggle">
+          <button type="button" id="vList" class="active" onclick="setView('list')">
+            Ro'yxat
+          </button>
+          <button type="button" id="vCard" onclick="setView('card')">Kartochka</button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="tabs-bar" id="tabsBar">
+      <div class="tabs" id="tabs"></div>
+    </nav>
+
+    <main class="wrap">
+      <div class="controls">
+        <div class="topic-head">
+          <div>
+            <h2 id="topicTitle"></h2>
+            <p id="topicDesc"></p>
+          </div>
+          <div class="progress-box">
+            <div class="num">
+              <b id="knownCount">0</b> /
+              <span id="totalCount">0</span> o'rganildi
+            </div>
+            <div class="bar"><i id="barFill" style="width: 0%"></i></div>
+          </div>
+        </div>
+
+        <div class="filter-row" id="filterRow">
+          <div class="search">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="11" cy="11" r="7" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <input
+              type="text"
+              id="search"
+              placeholder="Savol bo'yicha qidirish..."
+            />
+          </div>
+          <div class="chips">
+            <button
+              type="button"
+              class="chip active"
+              data-lvl="all"
+              onclick="setLevel('all', this)"
+            >
+              Hammasi
+            </button>
+            <button
+              type="button"
+              class="chip"
+              data-lvl="junior"
+              onclick="setLevel('junior', this)"
+            >
+              Junior
+            </button>
+            <button
+              type="button"
+              class="chip"
+              data-lvl="middle"
+              onclick="setLevel('middle', this)"
+            >
+              Middle
+            </button>
+            <button
+              type="button"
+              class="chip"
+              data-lvl="senior"
+              onclick="setLevel('senior', this)"
+            >
+              Senior
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="listView" class="list"></div>
+      <div id="cardView" class="flash" style="display: none"></div>
+
+      <footer>
+        // Tayyorgarlik &mdash; o'qidingiz, "Bilaman" deb belgilang. Progress
+        saqlanib qoladi.
+      </footer>
+    </main>
+
+    <script src="app.js?v=4" defer></script>
+  </body>
+</html>
